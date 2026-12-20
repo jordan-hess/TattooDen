@@ -18,22 +18,22 @@
         <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
         <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
-        <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
     </svg>
 
-    <!-- Navigation -->
-    <header class="fixed inset-x-0 top-0 z-50">
-        <nav class="mx-auto flex max-w-[90rem] items-center justify-between px-5 py-4 md:px-10" aria-label="Main">
-            <a href="#top" class="block w-11" aria-label="Tattoo Den, back to top">
+    <div class="progress-bar" data-progress aria-hidden="true"></div>
+
+    <header class="fixed inset-x-0 top-0 z-50" data-header>
+        <div class="header-bg" data-header-bg aria-hidden="true"></div>
+        <nav class="relative mx-auto flex max-w-[90rem] items-center justify-between px-5 py-3 md:px-10" aria-label="Main">
+            <a href="#top" class="block w-11 origin-top-left" aria-label="Tattoo Den, back to top" data-header-logo>
                 <img src="/src/assets/logo-mascot.webp" alt="" width="240" height="360" class="h-auto w-full">
             </a>
-            <div class="hidden items-center gap-9 text-[0.95rem] md:flex">
-                <a href="#work" class="py-2 text-bone-dim transition-colors hover:text-bone">Work</a>
-                <a href="#about" class="py-2 text-bone-dim transition-colors hover:text-bone">About</a>
-                <a href="#contact" class="py-2 text-bone-dim transition-colors hover:text-bone">Contact</a>
-                <a href="#booking" class="border border-bone/40 px-4 py-2 transition-colors hover:border-bone">Book a session</a>
+            <div class="relative hidden items-center gap-9 text-[0.95rem] md:flex" data-nav>
+                <a href="#work" class="py-2 text-bone-dim transition-colors hover:text-bone aria-[current]:text-bone" data-nav-link="work">Work</a>
+                <a href="#about" class="py-2 text-bone-dim transition-colors hover:text-bone aria-[current]:text-bone" data-nav-link="about">About</a>
+                <a href="#contact" class="py-2 text-bone-dim transition-colors hover:text-bone aria-[current]:text-bone" data-nav-link="contact">Contact</a>
+                <a href="#booking" class="border border-bone/40 px-4 py-2 transition-colors hover:border-bone" data-nav-link="booking">Book a session</a>
+                <span class="nav-underline" data-nav-underline aria-hidden="true"></span>
             </div>
             <button type="button" class="-mr-2 cursor-pointer p-2 md:hidden" data-menu-toggle aria-label="Open menu">
                 <svg class="h-6 w-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -74,115 +74,171 @@
         </div>
     </section>
 
-    <!-- Work Section -->
-    <section id="work" class="py-20 px-6">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center">RECENT WORK</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="transition-transform duration-300 hover:scale-[1.03]">
-                    <img src="/src/assets/work-vine-hand.webp" alt="Fine-line vine and leaf tattoo winding from the wrist across the back of the hand" width="700" height="875" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
+    <!-- Work -->
+    <section id="work" class="section" data-section>
+        <div class="section-inner">
+            <div class="section-heading" data-heading>
+                <h2 data-heading-text data-reveal>Recent work</h2>
+                <span class="section-rule" data-heading-rule data-reveal aria-hidden="true"></span>
+            </div>
+
+            <ul class="work-grid" data-work-grid>
+                <li class="work-tile md:col-span-2 md:row-span-2" data-work-tile data-reveal>
+                    <figure>
+                        <div class="work-drift" data-work-drift>
+                            <img src="/src/assets/work-butterfly-face-forearm.webp" alt="Forearm piece of a woman's face with a butterfly over her eyes, framed by ornamental mandala work" width="583" height="744" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="work-caption"><span class="text-bone">Mandala portrait</span><span>Forearm</span></figcaption>
+                    </figure>
+                </li>
+                <li class="work-tile" data-work-tile data-reveal>
+                    <figure>
+                        <div class="work-drift" data-work-drift>
+                            <img src="/src/assets/work-only-god-can-judge-me.webp" alt="Black and grey praying hands with rosary over a cross, with banners reading 'Only God Can Judge Me'" width="486" height="700" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="work-caption"><span class="text-bone">Black and grey, praying hands</span><span>Upper back</span></figcaption>
+                    </figure>
+                </li>
+                <li class="work-tile" data-work-tile data-reveal>
+                    <figure>
+                        <div class="work-drift" data-work-drift>
+                            <img src="/src/assets/work-born-to-die-collarbone.webp" alt="Cursive script reading 'Born to Die' along the collarbone" width="736" height="981" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="work-caption"><span class="text-bone">Script</span><span>Collarbone</span></figcaption>
+                    </figure>
+                </li>
+                <li class="work-tile" data-work-tile data-reveal>
+                    <figure>
+                        <div class="work-drift" data-work-drift>
+                            <img src="/src/assets/work-trust-no-one-stomach.webp" alt="Large lettering reading 'Trust No One' with leaf accents across the stomach" width="354" height="456" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="work-caption"><span class="text-bone">Lettering</span><span>Stomach</span></figcaption>
+                    </figure>
+                </li>
+                <li class="work-tile" data-work-tile data-reveal>
+                    <figure>
+                        <div class="work-drift" data-work-drift>
+                            <img src="/src/assets/work-chest-script-clinton.webp" alt="Blackletter script reading 'Clinton' across the upper chest" width="436" height="480" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="work-caption"><span class="text-bone">Blackletter script</span><span>Chest</span></figcaption>
+                    </figure>
+                </li>
+                <li class="work-tile md:col-span-2 lg:col-span-1" data-work-tile data-reveal>
+                    <figure>
+                        <div class="work-drift" data-work-drift>
+                            <img src="/src/assets/work-vine-hand.webp" alt="Fine-line vine and leaf tattoo winding from the wrist across the back of the hand" width="700" height="875" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="work-caption"><span class="text-bone">Fine-line botanical</span><span>Hand</span></figcaption>
+                    </figure>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section overflow-x-clip" data-section>
+        <div class="section-inner grid items-center gap-12 md:grid-cols-12 md:gap-16">
+            <div class="md:col-span-5" data-about-portrait data-reveal>
+                <img src="/src/assets/portrait-denny.webp" alt="Denny, tattoo artist and owner of Tattoo Den, in a dark suit against a smoky backdrop" width="900" height="1350" loading="lazy" decoding="async" class="aspect-[4/5] w-full object-cover object-top">
+            </div>
+            <div class="md:col-span-7" data-about-copy data-reveal>
+                <div class="section-heading" data-heading>
+                    <h2 data-heading-text data-reveal>About Denny</h2>
+                    <span class="section-rule" data-heading-rule data-reveal aria-hidden="true"></span>
                 </div>
-                <div class="transition-transform duration-300 hover:scale-[1.03]">
-                    <img src="/src/assets/work-chest-script-clinton.webp" alt="Blackletter script reading 'Clinton' across the upper chest" width="436" height="480" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
+                <p class="mt-10 font-display text-[clamp(3.5rem,8vw,6rem)] leading-[0.85] font-extrabold" aria-label="20+ years">
+                    <span data-count="20" aria-hidden="true">20</span><span aria-hidden="true">+ years</span>
+                </p>
+                <p class="mt-2 text-lg text-bone-dim">of professional tattooing</p>
+                <div class="mt-10 max-w-[62ch] space-y-5 text-lg leading-relaxed">
+                    <p>I specialize in custom designs that tell your unique story. My approach combines technical precision with artistic vision to create tattoos that stand the test of time.</p>
+                    <p>I believe in collaborative tattooing - working closely with each client to develop designs that are meaningful and perfectly suited to their vision.</p>
+                    <p>Feel free to WhatsApp me on <a href="https://wa.me/27733734681" class="underline decoration-flash decoration-2 underline-offset-4 hover:decoration-bone">073 373 4681</a>.</p>
                 </div>
-                <div class="transition-transform duration-300 hover:scale-[1.03]">
-                    <img src="/src/assets/work-only-god-can-judge-me.webp" alt="Black and grey praying hands with rosary over a cross, with banners reading 'Only God Can Judge Me'" width="486" height="700" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
-                </div>
-                <div class="transition-transform duration-300 hover:scale-[1.03]">
-                    <img src="/src/assets/work-born-to-die-collarbone.webp" alt="Cursive script reading 'Born to Die' along the collarbone" width="736" height="981" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
-                </div>
-                <div class="transition-transform duration-300 hover:scale-[1.03]">
-                    <img src="/src/assets/work-butterfly-face-forearm.webp" alt="Forearm piece of a woman's face with a butterfly over her eyes, framed by ornamental mandala work" width="583" height="744" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
-                </div>
-                <div class="transition-transform duration-300 hover:scale-[1.03]">
-                    <img src="/src/assets/work-trust-no-one-stomach.webp" alt="Large lettering reading 'Trust No One' with leaf accents across the stomach" width="354" height="456" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
+                <div class="mt-8 flex gap-5">
+                    <a href="https://www.instagram.com/tattoo_den/" class="text-bone-dim transition-colors hover:text-bone" aria-label="Tattoo Den on Instagram"><svg class="h-6 w-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                    <a href="https://www.facebook.com/denzil.brache" class="text-bone-dim transition-colors hover:text-bone" aria-label="Denny on Facebook"><svg class="h-6 w-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 px-6 bg-gray-900">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
-                <img src="/src/assets/portrait-denny.webp" alt="Denny, tattoo artist and owner of Tattoo Den, in a dark suit against a smoky backdrop" width="900" height="1350" loading="lazy" decoding="async" class="w-full h-auto rounded-lg">
+    <!-- Booking (mailto: kept until Netlify Forms in phase 4) -->
+    <section id="booking" class="section" data-section>
+        <div class="section-inner grid gap-12 md:grid-cols-12 md:gap-16">
+            <div class="md:col-span-5">
+                <div class="section-heading" data-heading>
+                    <h2 data-heading-text data-reveal>Book a session</h2>
+                    <span class="section-rule" data-heading-rule data-reveal aria-hidden="true"></span>
+                </div>
+                <p class="mt-8 max-w-[40ch] text-lg leading-relaxed text-bone-dim">Tell me about the tattoo you have in mind and I'll get back to you.</p>
             </div>
-            <div class="md:w-1/2">
-                <h2 class="text-4xl font-bold mb-6">ABOUT DENNY</h2>
-                <p class="text-lg mb-6">With over 2 decades of professional tattooing experience, I specialize in custom designs that tell your unique story. My approach combines technical precision with artistic vision to create tattoos that stand the test of time.</p>
-                <p class="text-lg mb-6">I believe in collaborative tattooing - working closely with each client to develop designs that are meaningful and perfectly suited to their vision.</p>
-                <p class="text-lg mb-6">Feel free to WhatsApp me 073 373 4681.</p>
-                <div class="flex space-x-4">
-                    <a href="https://www.instagram.com/tattoo_den/" class="text-green-500 hover:text-green-400" aria-label="Tattoo Den on Instagram"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-                    <a href="https://www.facebook.com/denzil.brache" class="text-green-500 hover:text-green-400" aria-label="Denny on Facebook"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+            <form action="mailto:dennybrache@gmail.com" method="post" enctype="text/plain" class="space-y-8 md:col-span-7" data-booking-form>
+                <div data-field data-reveal>
+                    <label for="f-name" class="field-label">Name</label>
+                    <input id="f-name" type="text" name="name" autocomplete="name" required class="field-input">
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Booking Section (mailto: kept until Netlify Forms in phase 4) -->
-    <section id="booking" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center">BOOK AN APPOINTMENT</h2>
-            <form action="mailto:dennybrache@gmail.com" method="post" enctype="text/plain" class="max-w-2xl mx-auto space-y-6">
-                <div>
-                    <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]">
+                <div data-field data-reveal>
+                    <label for="f-email" class="field-label">Email</label>
+                    <input id="f-email" type="email" name="email" autocomplete="email" required class="field-input">
                 </div>
-                <div>
-                    <input type="email" name="email" placeholder="Email Address" aria-label="Email address" required class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]">
+                <div data-field data-reveal>
+                    <label for="f-phone" class="field-label">Phone</label>
+                    <input id="f-phone" type="tel" name="phone" autocomplete="tel" class="field-input">
                 </div>
-                <div>
-                    <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone number" class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]">
+                <div data-field data-reveal>
+                    <label for="f-message" class="field-label">Your tattoo idea</label>
+                    <textarea id="f-message" name="message" rows="5" required placeholder="Placement, size, style, anything that helps" class="field-input resize-y"></textarea>
                 </div>
-                <div>
-                    <textarea name="message" placeholder="Tell me about your tattoo idea (placement, size, style, etc.)" aria-label="Your tattoo idea" rows="5" required class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]"></textarea>
-                </div>
-                <div class="text-center">
-                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-full font-bold transition cursor-pointer">SEND REQUEST</button>
+                <div data-field data-reveal>
+                    <button type="submit" class="cursor-pointer bg-flash px-8 py-4 font-semibold text-bone transition-colors hover:bg-[#9c1f17]">Send request</button>
                 </div>
             </form>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6 bg-gray-900">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center">GET IN TOUCH</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <div class="text-center">
-                    <div class="bg-gray-800 p-8 rounded-lg h-full">
-                        <svg class="w-12 h-12 mx-auto text-green-500 mb-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-mail"/></svg>
-                        <h3 class="text-xl font-bold mb-2">EMAIL</h3>
-                        <a href="mailto:dennybrache@gmail.com" class="text-gray-300 hover:text-green-500 break-all">dennybrache@gmail.com</a>
-                    </div>
+    <!-- Contact -->
+    <section id="contact" class="section" data-section>
+        <div class="section-inner">
+            <div class="section-heading" data-heading>
+                <h2 data-heading-text data-reveal>Get in touch</h2>
+                <span class="section-rule" data-heading-rule data-reveal aria-hidden="true"></span>
+            </div>
+            <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-rule">
+                <div class="md:pr-10" data-contact-block data-reveal>
+                    <h3 class="contact-title">Email and WhatsApp</h3>
+                    <p class="mt-3 leading-relaxed text-bone-dim">
+                        <a href="mailto:dennybrache@gmail.com" class="break-all text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">dennybrache@gmail.com</a><br>
+                        <a href="https://wa.me/27733734681" class="text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">073 373 4681</a>
+                    </p>
                 </div>
-                <div class="text-center">
-                    <div class="bg-gray-800 p-8 rounded-lg h-full">
-                        <svg class="w-12 h-12 mx-auto text-green-500 mb-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-map-pin"/></svg>
-                        <h3 class="text-xl font-bold mb-2">THE DEN</h3>
-                        <p class="text-gray-300">18 Cranberry Way, Westridge<br>Cape Town, 7785</p>
-                    </div>
+                <div class="md:px-10" data-contact-block data-reveal>
+                    <h3 class="contact-title">The den</h3>
+                    <p class="mt-3 leading-relaxed text-bone-dim">18 Cranberry Way, Westridge<br>Cape Town, 7785</p>
                 </div>
-                <div class="text-center">
-                    <div class="bg-gray-800 p-8 rounded-lg h-full">
-                        <svg class="w-12 h-12 mx-auto text-green-500 mb-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-clock"/></svg>
-                        <h3 class="text-xl font-bold mb-2">HOURS</h3>
-                        <p class="text-gray-300">Monday - Saturday<br>8AM - 11PM</p>
-                    </div>
+                <div class="md:pl-10" data-contact-block data-reveal>
+                    <h3 class="contact-title">Hours</h3>
+                    <ul class="mt-3 space-y-1 text-bone-dim" data-hours>
+                        <li class="hours-row" data-day="1"><span>Monday</span><span>8am–11pm</span></li>
+                        <li class="hours-row" data-day="2"><span>Tuesday</span><span>8am–11pm</span></li>
+                        <li class="hours-row" data-day="3"><span>Wednesday</span><span>8am–11pm</span></li>
+                        <li class="hours-row" data-day="4"><span>Thursday</span><span>8am–11pm</span></li>
+                        <li class="hours-row" data-day="5"><span>Friday</span><span>8am–11pm</span></li>
+                        <li class="hours-row" data-day="6"><span>Saturday</span><span>8am–11pm</span></li>
+                        <li class="hours-row" data-day="0"><span>Sunday</span><span>Closed</span></li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="py-10 px-6 bg-black">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
-            <p class="mb-4 md:mb-0">© 2025 TATTOO DEN. All rights reserved.</p>
-            <div class="flex space-x-6">
-                <a href="https://www.instagram.com/tattoo_den/" class="hover:text-green-500" aria-label="Tattoo Den on Instagram"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-                <a href="https://www.facebook.com/denzil.brache" class="hover:text-green-500" aria-label="Denny on Facebook"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+    <footer class="border-t border-rule">
+        <div class="mx-auto flex max-w-[90rem] flex-col items-start justify-between gap-4 px-5 py-8 text-sm text-bone-dim md:flex-row md:items-center md:px-10">
+            <p>© 2025 Tattoo Den. All rights reserved.</p>
+            <div class="flex gap-5">
+                <a href="https://www.instagram.com/tattoo_den/" class="transition-colors hover:text-bone" aria-label="Tattoo Den on Instagram"><svg class="h-5 w-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                <a href="https://www.facebook.com/denzil.brache" class="transition-colors hover:text-bone" aria-label="Denny on Facebook"><svg class="h-5 w-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
             </div>
         </div>
     </footer>
