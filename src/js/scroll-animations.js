@@ -85,8 +85,9 @@ export function initHeader() {
   utils.set(bg, { opacity: solid ? 1 : 0 });
   utils.set(logo, { scale: solid ? 0.78 : 1 });
 
-  // The callbacks only say "something changed"; the hero's real position decides.
-  // (A layout change, such as the booking form collapsing, can fire a stray callback.)
+  // The callbacks only say "something may have changed"; the hero's real position decides.
+  // The observer covers the whole page rather than just the hero: an observer on the hero
+  // alone never fires when a nav link jumps straight from the top to a section below it.
   const update = () => {
     if (pastHero() === solid) return;
     solid = !solid;
@@ -95,11 +96,13 @@ export function initHeader() {
   };
 
   onScroll({
-    target: hero,
-    enter: 'top top',
-    leave: `top bottom-=${header.offsetHeight}`,
-    onLeave: update,
+    target: document.body,
+    // 1px past both ends, so every reachable scroll position (0 and the very bottom included) is "in view"
+    enter: 'top+=1 top',
+    leave: 'bottom-=1 bottom',
     onEnter: update,
+    onUpdate: update,
+    onLeave: update,
     onResize: update,
   });
 

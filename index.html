@@ -1,9 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TATTOO DEN | Cape Town Tattoo Artist</title>
+    <title>Tattoo Den | Custom tattoos in Westridge, Cape Town</title>
+    <meta name="description" content="Custom tattoos by Denny, with over 20 years of professional tattooing. Studio at 18 Cranberry Way, Westridge, Cape Town. Open Monday to Saturday, 8am–11pm. Book a session online or on WhatsApp.">
+    <link rel="canonical" href="https://tattooden.netlify.app/">
+    <meta name="theme-color" content="#0e0c0b">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tattoo Den">
+    <meta property="og:title" content="Tattoo Den | Custom tattoos in Westridge, Cape Town">
+    <meta property="og:description" content="Custom tattoos by Denny, with over 20 years of professional tattooing. Book a session online or on WhatsApp.">
+    <meta property="og:url" content="https://tattooden.netlify.app/">
+    <meta property="og:image" content="https://tattooden.netlify.app/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tattoo Den wordmark over grey smoke, with 'Custom tattoos by Denny, Westridge, Cape Town'">
+    <meta property="og:locale" content="en_ZA">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TattooParlor",
+        "name": "Tattoo Den",
+        "url": "https://tattooden.netlify.app/",
+        "image": "https://tattooden.netlify.app/og-image.jpg",
+        "logo": "https://tattooden.netlify.app/icon-512.png",
+        "description": "Custom tattoos by Denny, with over 20 years of professional tattooing.",
+        "telephone": "+27733734681",
+        "email": "dennybrache@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "18 Cranberry Way, Westridge",
+            "addressLocality": "Cape Town",
+            "addressRegion": "Western Cape",
+            "postalCode": "7785",
+            "addressCountry": "ZA"
+        },
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "08:00",
+            "closes": "23:00"
+        }],
+        "sameAs": [
+            "https://www.instagram.com/tattoo_den/",
+            "https://www.facebook.com/denzil.brache"
+        ]
+    }
+    </script>
     <script>
         // Before first paint: let the animation module hide reveal targets (see main.css).
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-animated');
@@ -164,8 +214,8 @@
                     <h2 data-heading-text data-reveal>About Denny</h2>
                     <span class="section-rule" data-heading-rule data-reveal aria-hidden="true"></span>
                 </div>
-                <p class="mt-10 font-display text-[clamp(3.5rem,8vw,6rem)] leading-[0.85] font-extrabold" aria-label="20+ years">
-                    <span data-count="20" aria-hidden="true">20</span><span aria-hidden="true">+ years</span>
+                <p class="mt-10 font-display text-[clamp(3.5rem,8vw,6rem)] leading-[0.85] font-extrabold">
+                    <span class="sr-only">20+ years</span><span data-count="20" aria-hidden="true">20</span><span aria-hidden="true">+ years</span>
                 </p>
                 <p class="mt-2 text-lg text-bone-dim">of professional tattooing</p>
                 <div class="mt-10 max-w-[62ch] space-y-5 text-lg leading-relaxed">
@@ -282,15 +332,17 @@
             </div>
             <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-rule">
                 <div class="md:pr-10" data-contact-block data-reveal>
-                    <h3 class="contact-title">Email and WhatsApp</h3>
+                    <h3 class="contact-title">Call, WhatsApp or email</h3>
                     <p class="mt-3 leading-relaxed text-bone-dim">
-                        <a href="mailto:dennybrache@gmail.com" class="break-all text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">dennybrache@gmail.com</a><br>
-                        <a href="https://wa.me/27733734681" class="text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">073 373 4681</a>
+                        <a href="tel:+27733734681" class="text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">073 373 4681</a><br>
+                        <a href="mailto:dennybrache@gmail.com" class="break-all text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">dennybrache@gmail.com</a>
                     </p>
+                    <a href="https://wa.me/27733734681" class="mt-5 inline-block bg-flash px-6 py-3 font-semibold text-bone transition-colors hover:bg-[#9c1f17]">Message on WhatsApp</a>
                 </div>
                 <div class="md:px-10" data-contact-block data-reveal>
                     <h3 class="contact-title">The den</h3>
                     <p class="mt-3 leading-relaxed text-bone-dim">18 Cranberry Way, Westridge<br>Cape Town, 7785</p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=18+Cranberry+Way%2C+Westridge%2C+Cape+Town+7785" class="mt-3 inline-block text-bone underline decoration-rule underline-offset-4 hover:decoration-bone">Open in Google Maps</a>
                 </div>
                 <div class="md:pl-10" data-contact-block data-reveal>
                     <h3 class="contact-title">Hours</h3>
@@ -305,13 +357,18 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- Loads only as it nears the viewport, so it costs nothing on first load. -->
+            <div class="contact-map mt-16" data-contact-block data-reveal>
+                <iframe title="Map showing Tattoo Den at 18 Cranberry Way, Westridge, Cape Town" src="https://www.google.com/maps?q=18+Cranberry+Way,+Westridge,+Cape+Town,+7785&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
         </div>
     </section>
     </main>
 
     <footer class="border-t border-rule">
         <div class="mx-auto flex max-w-[90rem] flex-col items-start justify-between gap-4 px-5 py-8 text-sm text-bone-dim md:flex-row md:items-center md:px-10">
-            <p>© 2025 Tattoo Den. All rights reserved.</p>
+            <p>© <span data-year>2026</span> Tattoo Den. All rights reserved.</p>
             <div class="flex gap-5">
                 <a href="https://www.instagram.com/tattoo_den/" class="transition-colors hover:text-bone" aria-label="Tattoo Den on Instagram"><svg class="h-5 w-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
                 <a href="https://www.facebook.com/denzil.brache" class="transition-colors hover:text-bone" aria-label="Denny on Facebook"><svg class="h-5 w-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
@@ -322,7 +379,7 @@
     <dialog class="lightbox" aria-label="Tattoo viewer" data-lightbox>
         <div class="lightbox-inner" data-lightbox-inner>
             <figure class="lightbox-figure">
-                <img src="" alt="" class="lightbox-img" data-lightbox-img>
+                <img alt="" class="lightbox-img" data-lightbox-img>
                 <figcaption class="mt-4 flex items-baseline justify-between gap-6 text-bone-dim">
                     <span><span class="text-bone" data-lightbox-title></span> <span class="ml-3" data-lightbox-place></span></span>
                     <span class="shrink-0 text-sm" data-lightbox-count></span>
