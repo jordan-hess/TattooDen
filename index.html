@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TATTOO DEN | Cape Town Tattoo Artist</title>
-    <link rel="preload" as="image" href="/src/assets/hero-biohazard-smoke.webp" type="image/webp">
+    <script>
+        // Before first paint: let the animation module hide reveal targets (see main.css).
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-animated');
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2">
+    <link rel="preload" as="image" href="/src/assets/hero-ink-smoke.webp" type="image/webp">
     <script type="module" src="/src/main.js"></script>
 </head>
-<body class="bg-black text-white font-sans tracking-[3px]">
+<body class="bg-ink text-bone font-body">
     <!-- Icon sprite (Feather icons, MIT), inlined so nothing loads at runtime -->
     <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
         <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
@@ -19,29 +24,53 @@
     </svg>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-black/90 py-4 px-6">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="#" class="block w-20 mt-2.5 p-2.5" aria-label="Tattoo Den home">
-                <img src="/src/assets/logo-mascot.webp" alt="" width="240" height="360" class="w-full h-auto">
+    <header class="fixed inset-x-0 top-0 z-50">
+        <nav class="mx-auto flex max-w-[90rem] items-center justify-between px-5 py-4 md:px-10" aria-label="Main">
+            <a href="#top" class="block w-11" aria-label="Tattoo Den, back to top">
+                <img src="/src/assets/logo-mascot.webp" alt="" width="240" height="360" class="h-auto w-full">
             </a>
-            <div class="hidden md:flex space-x-8">
-                <a href="#work" class="hover:text-green-500 transition">Work</a>
-                <a href="#about" class="hover:text-green-500 transition">About</a>
-                <a href="#booking" class="hover:text-green-500 transition">Booking</a>
-                <a href="#contact" class="hover:text-green-500 transition">Contact</a>
+            <div class="hidden items-center gap-9 text-[0.95rem] md:flex">
+                <a href="#work" class="py-2 text-bone-dim transition-colors hover:text-bone">Work</a>
+                <a href="#about" class="py-2 text-bone-dim transition-colors hover:text-bone">About</a>
+                <a href="#contact" class="py-2 text-bone-dim transition-colors hover:text-bone">Contact</a>
+                <a href="#booking" class="border border-bone/40 px-4 py-2 transition-colors hover:border-bone">Book a session</a>
             </div>
-            <button type="button" class="md:hidden cursor-pointer" data-menu-toggle aria-label="Open menu">
-                <svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-menu"/></svg>
+            <button type="button" class="-mr-2 cursor-pointer p-2 md:hidden" data-menu-toggle aria-label="Open menu">
+                <svg class="h-6 w-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-menu"/></svg>
             </button>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-screen flex items-center justify-center pt-20">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <h1 class="text-5xl md:text-7xl font-bold font-serif tracking-[6px] mb-6">TATTOO DEN</h1>
-            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">DONT BE A BITCH AND SCRATCH THE ITCH</p>
-            <a href="#booking" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-bold transition">BOOK A SESSION</a>
+    <main>
+    <!-- Hero -->
+    <section id="top" class="relative flex min-h-svh flex-col justify-end overflow-hidden" data-hero>
+        <div class="hero-bg absolute inset-x-0 -top-[12%] h-[124%]" data-hero-bg aria-hidden="true"></div>
+
+        <div class="relative mx-auto w-full max-w-[90rem] px-5 pt-28 pb-8 md:px-10 md:pb-12">
+            <h1 class="hero-wordmark -ml-[0.04em] origin-bottom-left" data-hero-wordmark>
+                <span class="sr-only">Tattoo Den</span>
+                <span class="hero-ink" aria-hidden="true" data-hero-ink data-reveal>
+                    <span class="block">Tattoo</span>
+                    <span class="block">Den</span>
+                </span>
+                <span aria-hidden="true">
+                    <span class="hero-line" data-hero-line data-reveal>Tattoo</span>
+                    <span class="hero-line" data-hero-line data-reveal>Den</span>
+                </span>
+            </h1>
+
+            <div class="mt-8 grid gap-8 border-t border-rule pt-6 md:mt-10 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+                <div class="flex flex-col items-start gap-6">
+                    <!-- Hero tagline: one editable string, pending Denny's sign-off -->
+                    <p class="max-w-[30ch] text-xl leading-snug md:text-2xl" data-hero-after data-reveal>Don't be a bitch and scratch the itch.</p>
+                    <a href="#booking" class="bg-flash px-7 py-4 font-semibold text-bone transition-colors hover:bg-[#9c1f17]" data-hero-after data-reveal>Book a session</a>
+                </div>
+                <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[0.95rem] leading-snug text-bone-dim" data-hero-after data-reveal>
+                    <dt class="text-bone">Studio</dt><dd>18 Cranberry Way, Westridge, Cape Town</dd>
+                    <dt class="text-bone">Hours</dt><dd>Monday to Saturday, 8am–11pm</dd>
+                    <dt class="text-bone">Tattooing</dt><dd>Over 20 years</dd>
+                </dl>
+            </div>
         </div>
     </section>
 
@@ -144,6 +173,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer class="py-10 px-6 bg-black">

@@ -1,12 +1,101 @@
 @import "tailwindcss";
 
-/* Site-specific classes only: never restyle Tailwind utilities here. */
+/* Site-specific classes and tokens only: never restyle Tailwind utilities here. */
+
+@theme {
+  --color-ink: #0e0c0b;
+  --color-bone: #ece4d3;
+  --color-bone-dim: #a69e8f;
+  --color-flash: #b8261c;
+  --color-rule: rgb(236 228 211 / 0.18);
+
+  --font-display: "Grenze Gotisch Variable", "Grenze Gotisch", Georgia, serif;
+  --font-body: "Archivo Variable", "Archivo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 3px;
+  }
+}
+
+/* Paper-and-ink grain over the whole page. Static, so it costs one paint. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Hero ---------- */
 
 .hero-bg {
-  background-image:
-    linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.7)),
-    url("../assets/hero-biohazard-smoke.webp");
+  background-image: url("../assets/hero-ink-smoke.webp");
   background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-position: center 40%;
+  will-change: transform;
+}
+
+/* Linework (bone) and colour pass (flash red) share one grid cell, so they
+   always lay out identically; the colour pass sits slightly out of register. */
+.hero-wordmark {
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: clamp(6rem, 34vw, 21rem);
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+}
+
+/* Explicit stacking: a transform would otherwise lift the colour pass above the linework. */
+.hero-wordmark > :not(.sr-only) {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-wordmark > .hero-ink {
+  z-index: 0;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* room for blackletter ascenders/descenders inside the clip */
+  padding-block: 0.08em 0.04em;
+  margin-block: -0.08em -0.04em;
+}
+
+.hero-char {
+  display: inline-block;
+}
+
+.hero-ink {
+  color: var(--color-flash);
+  transform: translate(0.028em, 0.022em);
+}
+
+/* ---------- Motion bootstrap ----------
+   <html> gets .is-animated from an inline script before first paint (unless
+   reduced motion is on). Until the animation module takes over (.motion-ready),
+   reveal targets stay hidden; if the module never arrives, a fail-safe shows
+   them after 2.5s, so the page never depends on JavaScript to be readable. */
+html.is-animated:not(.motion-ready) [data-reveal] {
+  opacity: 0;
+  animation: reveal-failsafe 0s linear 2.5s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to { opacity: 1; }
 }
