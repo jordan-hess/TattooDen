@@ -4,56 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TATTOO DEN | Cape Town Tattoo Artist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <style>
-        .hero-bg {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(ChatGPT\ Image\ Sep\ 13\,\ 2025\,\ 05_22_05\ PM.png);
-            background-size:cover;
-            background-position:center center;
-            background-repeat: no-repeat;
-        }
-        .tattoo-card {
-            transition: transform 0.3s ease;
-        }
-        .tattoo-card:hover {
-            transform: scale(1.03);
-        }
-        .booking-form input, .booking-form textarea {
-            background-color: rgba(255, 255, 255, 0.1);
-            border-bottom: 2px solid #fff;
-        }
-        .booking-form input:focus, .booking-form textarea:focus {
-            outline: none;
-            border-bottom-color: #49cb1d;
-        }
-    </style>
+    <link rel="preload" as="image" href="/src/assets/hero-biohazard-smoke.webp" type="image/webp">
+    <script type="module" src="/src/main.js"></script>
 </head>
-<body class="bg-black text-white font-sans">
+<body class="bg-black text-white font-sans tracking-[3px]">
+    <!-- Icon sprite (Feather icons, MIT), inlined so nothing loads at runtime -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+        <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    </svg>
+
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-black bg-opacity-90 py-4 px-6">
+    <nav class="fixed w-full z-50 bg-black/90 py-4 px-6">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-green-500"><img src="ChatGPT_Image_Sep_13__2025__06_33_47_PM-removebg-preview.png" alt=""></a>
+            <a href="#" class="block w-20 mt-2.5 p-2.5" aria-label="Tattoo Den home">
+                <img src="/src/assets/logo-mascot.webp" alt="" width="240" height="360" class="w-full h-auto">
+            </a>
             <div class="hidden md:flex space-x-8">
                 <a href="#work" class="hover:text-green-500 transition">Work</a>
                 <a href="#about" class="hover:text-green-500 transition">About</a>
                 <a href="#booking" class="hover:text-green-500 transition">Booking</a>
                 <a href="#contact" class="hover:text-green-500 transition">Contact</a>
             </div>
-            <div class="md:hidden">
-                <i data-feather="menu" class="cursor-pointer"></i>
-            </div>
+            <button type="button" class="md:hidden cursor-pointer" data-menu-toggle aria-label="Open menu">
+                <svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-menu"/></svg>
+            </button>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero-bg min-h-screen flex items-center justify-center pt-20">
-        <div class="max-w-6xl mx-auto px-6 text-center" data-aos="fade-up">
-            <h1 class="text-5xl md:text-7xl font-bold mb-6">TATTOO DEN</h1>
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold font-serif tracking-[6px] mb-6">TATTOO DEN</h1>
             <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">DONT BE A BITCH AND SCRATCH THE ITCH</p>
             <a href="#booking" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-bold transition">BOOK A SESSION</a>
         </div>
@@ -62,26 +48,25 @@
     <!-- Work Section -->
     <section id="work" class="py-20 px-6">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center" data-aos="fade-up">RECENT WORK</h2>
+            <h2 class="text-4xl font-bold mb-16 text-center">RECENT WORK</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Tattoo Gallery Items -->
-                <div class="tattoo-card" data-aos="fade-up" data-aos-delay="100">
-                    <img src="Vines Hand Tattoo (Manuel Gonzales @ Wizz Tatts, Puerto Rico).jpeg" alt="Tattoo work" class="w-full h-80 object-cover rounded-lg">
+                <div class="transition-transform duration-300 hover:scale-[1.03]">
+                    <img src="/src/assets/work-vine-hand.webp" alt="Fine-line vine and leaf tattoo winding from the wrist across the back of the hand" width="700" height="875" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
                 </div>
-                <div class="tattoo-card" data-aos="fade-up" data-aos-delay="200">
-                    <img src="Screenshot 2025-09-14 183403.png" alt="Tattoo work" class="w-full h-80 object-cover rounded-lg">
+                <div class="transition-transform duration-300 hover:scale-[1.03]">
+                    <img src="/src/assets/work-chest-script-clinton.webp" alt="Blackletter script reading 'Clinton' across the upper chest" width="436" height="480" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
                 </div>
-                <div class="tattoo-card" data-aos="fade-up" data-aos-delay="300">
-                    <img src="61 Only God Can Judge Me Tattoo Designs for Men.jpeg" alt="Tattoo work" class="w-full h-80 object-cover rounded-lg">
+                <div class="transition-transform duration-300 hover:scale-[1.03]">
+                    <img src="/src/assets/work-only-god-can-judge-me.webp" alt="Black and grey praying hands with rosary over a cross, with banners reading 'Only God Can Judge Me'" width="486" height="700" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
                 </div>
-                <div class="tattoo-card" data-aos="fade-up" data-aos-delay="400">
-                    <img src="୨♡୧.jpeg" alt="Tattoo work" class="w-full h-80 object-cover rounded-lg">
+                <div class="transition-transform duration-300 hover:scale-[1.03]">
+                    <img src="/src/assets/work-born-to-die-collarbone.webp" alt="Cursive script reading 'Born to Die' along the collarbone" width="736" height="981" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
                 </div>
-                <div class="tattoo-card" data-aos="fade-up" data-aos-delay="500">
-                    <img src="Screenshot 2025-09-14 184407.png" alt="Tattoo work" class="w-full h-80 object-cover rounded-lg">
+                <div class="transition-transform duration-300 hover:scale-[1.03]">
+                    <img src="/src/assets/work-butterfly-face-forearm.webp" alt="Forearm piece of a woman's face with a butterfly over her eyes, framed by ornamental mandala work" width="583" height="744" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
                 </div>
-                <div class="tattoo-card" data-aos="fade-up" data-aos-delay="600">
-                    <img src="Screenshot 2025-09-14 185030.png" alt="Tattoo work" class="w-full h-80 object-cover rounded-lg">
+                <div class="transition-transform duration-300 hover:scale-[1.03]">
+                    <img src="/src/assets/work-trust-no-one-stomach.webp" alt="Large lettering reading 'Trust No One' with leaf accents across the stomach" width="354" height="456" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-lg">
                 </div>
             </div>
         </div>
@@ -90,41 +75,41 @@
     <!-- About Section -->
     <section id="about" class="py-20 px-6 bg-gray-900">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-right">
-                <img src="d73d60f6-a683-472a-b699-ff70a59d3f30.png" alt="Jordan LC" class="w-full rounded-lg">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                <img src="/src/assets/portrait-denny.webp" alt="Denny, tattoo artist and owner of Tattoo Den, in a dark suit against a smoky backdrop" width="900" height="1350" loading="lazy" decoding="async" class="w-full h-auto rounded-lg">
             </div>
-            <div class="md:w-1/2" data-aos="fade-left">
+            <div class="md:w-1/2">
                 <h2 class="text-4xl font-bold mb-6">ABOUT DENNY</h2>
                 <p class="text-lg mb-6">With over 2 decades of professional tattooing experience, I specialize in custom designs that tell your unique story. My approach combines technical precision with artistic vision to create tattoos that stand the test of time.</p>
-                <p class="text-lg mb-6">I believe in collaborative tattooing - working closely with each client to develop designs that are meaningful and perfectly suited to their vision.</p>                <p class="text-lg mb-6">I believe in collaborative tattooing - working closely with each client to develop designs that are meaningful and perfectly suited to their vision.</p>
+                <p class="text-lg mb-6">I believe in collaborative tattooing - working closely with each client to develop designs that are meaningful and perfectly suited to their vision.</p>
                 <p class="text-lg mb-6">Feel free to WhatsApp me 073 373 4681.</p>
                 <div class="flex space-x-4">
-                    <a href="https://www.instagram.com/tattoo_den/" class="text-green-500 hover:text-green-400"><i data-feather="instagram"></i></a>
-                    <a href="https://www.facebook.com/denzil.brache" class="text-green-500 hover:text-green-400"><i data-feather="facebook"></i></a>
+                    <a href="https://www.instagram.com/tattoo_den/" class="text-green-500 hover:text-green-400" aria-label="Tattoo Den on Instagram"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                    <a href="https://www.facebook.com/denzil.brache" class="text-green-500 hover:text-green-400" aria-label="Denny on Facebook"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Booking Section -->
+    <!-- Booking Section (mailto: kept until Netlify Forms in phase 4) -->
     <section id="booking" class="py-20 px-6">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center" data-aos="fade-up">BOOK AN APPOINTMENT</h2>
-            <form action="mailto:dennybrache@gmail.com" method="post" enctype="text/plain" class="booking-form max-w-2xl mx-auto space-y-6">
-                <div data-aos="fade-up" data-aos-delay="100">
-                    <input type="text" name="name" placeholder="Your Name" required class="w-full p-4 text-white placeholder-gray-400 focus:placeholder-transparent">
+            <h2 class="text-4xl font-bold mb-16 text-center">BOOK AN APPOINTMENT</h2>
+            <form action="mailto:dennybrache@gmail.com" method="post" enctype="text/plain" class="max-w-2xl mx-auto space-y-6">
+                <div>
+                    <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]">
                 </div>
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <input type="email" name="email" placeholder="Email Address" required class="w-full p-4 text-white placeholder-gray-400 focus:placeholder-transparent">
+                <div>
+                    <input type="email" name="email" placeholder="Email Address" aria-label="Email address" required class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]">
                 </div>
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <input type="tel" name="phone" placeholder="Phone Number" class="w-full p-4 text-white placeholder-gray-400 focus:placeholder-transparent">
+                <div>
+                    <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone number" class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]">
                 </div>
-                <div data-aos="fade-up" data-aos-delay="400">
-                    <textarea name="message" placeholder="Tell me about your tattoo idea (placement, size, style, etc.)" rows="5" required class="w-full p-4 text-white placeholder-gray-400 focus:placeholder-transparent"></textarea>
+                <div>
+                    <textarea name="message" placeholder="Tell me about your tattoo idea (placement, size, style, etc.)" aria-label="Your tattoo idea" rows="5" required class="w-full p-4 text-white bg-white/10 border-0 border-b-2 border-white placeholder:text-gray-400 focus:placeholder:text-transparent focus:outline-none focus:border-[#49cb1d]"></textarea>
                 </div>
-                <div data-aos="fade-up" data-aos-delay="500" class="text-center">
-                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-full font-bold transition">SEND REQUEST</button>
+                <div class="text-center">
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-full font-bold transition cursor-pointer">SEND REQUEST</button>
                 </div>
             </form>
         </div>
@@ -133,25 +118,25 @@
     <!-- Contact Section -->
     <section id="contact" class="py-20 px-6 bg-gray-900">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center" data-aos="fade-up">GET IN TOUCH</h2>
+            <h2 class="text-4xl font-bold mb-16 text-center">GET IN TOUCH</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center">
                     <div class="bg-gray-800 p-8 rounded-lg h-full">
-                        <i data-feather="mail" class="w-12 h-12 mx-auto text-green-500 mb-4"></i>
+                        <svg class="w-12 h-12 mx-auto text-green-500 mb-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-mail"/></svg>
                         <h3 class="text-xl font-bold mb-2">EMAIL</h3>
-                        <a href="mailto:dennybrache@gmail.com" class="text-gray-300 hover:text-green-500">dennybrache@gmail.com</a>
+                        <a href="mailto:dennybrache@gmail.com" class="text-gray-300 hover:text-green-500 break-all">dennybrache@gmail.com</a>
                     </div>
                 </div>
-                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center">
                     <div class="bg-gray-800 p-8 rounded-lg h-full">
-                        <i data-feather="map-pin" class="w-12 h-12 mx-auto text-green-500 mb-4"></i>
+                        <svg class="w-12 h-12 mx-auto text-green-500 mb-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-map-pin"/></svg>
                         <h3 class="text-xl font-bold mb-2">THE DEN</h3>
                         <p class="text-gray-300">18 Cranberry Way, Westridge<br>Cape Town, 7785</p>
                     </div>
                 </div>
-                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center">
                     <div class="bg-gray-800 p-8 rounded-lg h-full">
-                        <i data-feather="clock" class="w-12 h-12 mx-auto text-green-500 mb-4"></i>
+                        <svg class="w-12 h-12 mx-auto text-green-500 mb-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-clock"/></svg>
                         <h3 class="text-xl font-bold mb-2">HOURS</h3>
                         <p class="text-gray-300">Monday - Saturday<br>8AM - 11PM</p>
                     </div>
@@ -165,25 +150,10 @@
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
             <p class="mb-4 md:mb-0">© 2025 TATTOO DEN. All rights reserved.</p>
             <div class="flex space-x-6">
-                <a href="https://www.instagram.com/tattoo_den/" class="hover:text-green-500"><i data-feather="instagram"></i></a>
-                <a href="https://www.facebook.com/denzil.brache" class="hover:text-green-500"><i data-feather="facebook"></i></a>
+                <a href="https://www.instagram.com/tattoo_den/" class="hover:text-green-500" aria-label="Tattoo Den on Instagram"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                <a href="https://www.facebook.com/denzil.brache" class="hover:text-green-500" aria-label="Denny on Facebook"><svg class="w-6 h-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-facebook"/></svg></a>
             </div>
         </div>
     </footer>
-
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true
-        });
-        feather.replace();
-        
-        // Mobile menu toggle
-        document.querySelector('[data-feather="menu"]').addEventListener('click', function() {
-            // Implement mobile menu functionality here
-            alert('Mobile menu would open here');
-        });
-    </script>
 </body>
 </html>

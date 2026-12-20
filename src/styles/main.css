@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Site-specific classes only: never restyle Tailwind utilities here. */
+
+.hero-bg {
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.7)),
+    url("../assets/hero-biohazard-smoke.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
