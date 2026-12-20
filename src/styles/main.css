@@ -6,7 +6,8 @@
   --color-ink: #0e0c0b;
   --color-bone: #ece4d3;
   --color-bone-dim: #a69e8f;
-  --color-flash: #b8261c;
+  --color-accent: #16a34a; /* v1 green (Tailwind v3 green-600) */
+  --color-accent-hover: #22c55e; /* v1 green-500: hover lightens, so ink text keeps its contrast */
   --color-rule: rgb(236 228 211 / 0.18);
 
   --font-display: "Grenze Gotisch Variable", "Grenze Gotisch", Georgia, serif;
@@ -48,7 +49,7 @@ body::after {
   will-change: transform;
 }
 
-/* Linework (bone) and colour pass (flash red) share one grid cell, so they
+/* Linework (bone) and colour pass (green) share one grid cell, so they
    always lay out identically; the colour pass sits slightly out of register. */
 .hero-wordmark {
   display: grid;
@@ -83,7 +84,7 @@ body::after {
 }
 
 .hero-ink {
-  color: var(--color-flash);
+  color: var(--color-accent);
   transform: translate(0.028em, 0.022em);
 }
 
@@ -104,7 +105,7 @@ body::after {
   bottom: -2px;
   width: 100px; /* scaled to the active link's width by script */
   height: 2px;
-  background: var(--color-flash);
+  background: var(--color-accent);
   transform-origin: left center;
   opacity: 0;
   pointer-events: none;
@@ -115,7 +116,7 @@ body::after {
   inset: 0 0 auto 0;
   z-index: 60;
   height: 3px;
-  background: var(--color-flash);
+  background: var(--color-accent);
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;
@@ -317,7 +318,7 @@ body::after {
 .field-check input {
   width: 1.1rem;
   height: 1.1rem;
-  accent-color: var(--color-flash);
+  accent-color: var(--color-accent);
   cursor: pointer;
 }
 
@@ -478,7 +479,7 @@ body::after {
   width: 0.4rem;
   height: 0.4rem;
   margin-top: -0.2rem;
-  background: var(--color-flash);
+  background: var(--color-accent);
 }
 
 /* ---------- Motion bootstrap ----------
