@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+/* Site-specific classes and tokens only: never restyle Tailwind utilities here. */
+
+@theme {
+  --color-ink: #0e0c0b;
+  --color-bone: #ece4d3;
+  --color-bone-dim: #a69e8f;
+  --color-flash: #b8261c;
+  --color-rule: rgb(236 228 211 / 0.18);
+
+  --font-display: "Grenze Gotisch Variable", "Grenze Gotisch", Georgia, serif;
+  --font-body: "Archivo Variable", "Archivo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 3px;
+  }
+}
+
+/* Paper-and-ink grain over the whole page. Static, so it costs one paint. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Hero ---------- */
+
+.hero-bg {
+  background-image: url("../assets/hero-ink-smoke.webp");
+  background-size: cover;
+  background-position: center 40%;
+  will-change: transform;
+}
+
+/* Linework (bone) and colour pass (flash red) share one grid cell, so they
+   always lay out identically; the colour pass sits slightly out of register. */
+.hero-wordmark {
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: clamp(6rem, 34vw, 21rem);
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+}
+
+/* Explicit stacking: a transform would otherwise lift the colour pass above the linework. */
+.hero-wordmark > :not(.sr-only) {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-wordmark > .hero-ink {
+  z-index: 0;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* room for blackletter ascenders/descenders inside the clip */
+  padding-block: 0.08em 0.04em;
+  margin-block: -0.08em -0.04em;
+}
+
+.hero-char {
+  display: inline-block;
+}
+
+.hero-ink {
+  color: var(--color-flash);
+  transform: translate(0.028em, 0.022em);
+}
+
+/* ---------- Header and progress ---------- */
+
+/* Solid by default so the header is readable without JS; the script fades it
+   out while the hero is in view. */
+.header-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.nav-underline {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100px; /* scaled to the active link's width by script */
+  height: 2px;
+  background: var(--color-flash);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.progress-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-flash);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  border-top: 1px solid var(--color-rule);
+  scroll-margin-top: 4rem;
+}
+
+.section-inner {
+  margin-inline: auto;
+  max-width: 90rem;
+  padding: 6rem 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .section-inner {
+    padding: 9rem 2.5rem;
+  }
+}
+
+.section-heading h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 9vw, 7rem);
+  line-height: 0.9;
+  /* keep blackletter ascenders inside the clip-path reveal */
+  padding-block: 0.1em 0.05em;
+}
+
+.section-rule {
+  display: block;
+  margin-top: 1rem;
+  height: 1px;
+  background: var(--color-rule);
+  transform-origin: left center;
+}
+
+/* ---------- Work ---------- */
+
+.work-grid {
+  margin-top: 3rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-auto-flow: row dense;
+}
+
+@media (min-width: 48rem) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 18rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .work-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 20rem;
+  }
+}
+
+.work-tile {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 48rem) {
+  .work-tile { aspect-ratio: auto; }
+}
+
+.work-tile figure {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1716;
+}
+
+/* Taller than the tile so the scroll drift never shows an edge. */
+.work-drift {
+  position: absolute;
+  inset: -8% 0;
+}
+
+.work-drift img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.9rem 1rem;
+  background: rgb(14 12 11 / 0.86);
+  font-size: 0.95rem;
+  color: var(--color-bone-dim);
+}
+
+/* On devices that can hover, captions wait for hover or focus; on touch they stay visible. */
+@media (hover: hover) {
+  .work-caption {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .work-tile:hover .work-caption,
+  .work-tile:focus-within .work-caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Booking ---------- */
+
+.field-label {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-bone-dim);
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 2px solid rgb(236 228 211 / 0.3);
+  background: transparent;
+  color: var(--color-bone);
+  font-size: 1.125rem;
+  transition: border-color 0.2s ease;
+}
+
+.field-input::placeholder {
+  color: rgb(166 158 143 / 0.6);
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-bone);
+}
+
+/* Native selects, checkboxes and the file picker follow the dark theme. */
+.field-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece4d3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  background-size: 1.1rem;
+}
+
+.field-select:invalid {
+  color: rgb(166 158 143 / 0.75);
+}
+
+.field-select option {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+.field-file {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  color: var(--color-bone-dim);
+  font-size: 0.95rem;
+}
+
+.field-file::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgb(236 228 211 / 0.4);
+  background: transparent;
+  color: var(--color-bone);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.field-file:hover::file-selector-button {
+  border-color: var(--color-bone);
+}
+
+.field-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.field-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-flash);
+  cursor: pointer;
+}
+
+.booking-sent {
+  padding-block: 1rem;
+  scroll-margin-top: 6rem; /* clear the fixed header when scrolled into view */
+}
+
+.booking-sent:focus {
+  outline: none;
+}
+
+/* ---------- Mobile menu ---------- */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* under the header's nav row, inside the header's stacking context */
+  background: var(--color-ink);
+}
+
+.mobile-menu-link {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 15vw, 4.5rem);
+  line-height: 1.05;
+  padding-block: 0.05em;
+}
+
+/* ---------- Gallery buttons and lightbox ---------- */
+
+.work-open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.work-open:focus-visible {
+  outline-offset: -4px;
+}
+
+.work-drift {
+  display: block;
+}
+
+.work-caption {
+  pointer-events: none;
+}
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(14 12 11 / 0.97);
+  color: var(--color-bone);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 4.5rem 1.25rem 5.5rem;
+}
+
+@media (min-width: 48rem) {
+  .lightbox-inner { padding: 4.5rem 6rem; }
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: calc(100svh - 12rem);
+  object-fit: contain;
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-bone-dim);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  color: var(--color-bone);
+}
+
+.lightbox-close { top: 1rem; right: 1rem; }
+.lightbox-prev  { bottom: 1.25rem; left: 1.25rem; }
+.lightbox-next  { bottom: 1.25rem; right: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .lightbox-prev { top: 50%; bottom: auto; left: 1.5rem; margin-top: -1.5rem; }
+  .lightbox-next { top: 50%; bottom: auto; right: 1.5rem; margin-top: -1.5rem; }
+}
+
+/* ---------- Contact ---------- */
+
+.contact-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.contact-map {
+  height: 22rem;
+  border: 1px solid var(--color-rule);
+  background: #1a1716;
+}
+
+/* Inverted greyscale so Google's light map tiles sit in the dark palette. */
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) invert(0.92) contrast(0.9);
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 18rem;
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.hours-row[aria-current] {
+  color: var(--color-bone);
+}
+
+.hours-row[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  background: var(--color-flash);
+}
+
+/* ---------- Motion bootstrap ----------
+   <html> gets .is-animated from an inline script before first paint (unless
+   reduced motion is on). Until the animation module takes over (.motion-ready),
+   reveal targets stay hidden; if the module never arrives, a fail-safe shows
+   them after 2.5s, so the page never depends on JavaScript to be readable. */
+html.is-animated:not(.motion-ready) [data-reveal] {
+  opacity: 0;
+  animation: reveal-failsafe 0s linear 2.5s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to { opacity: 1; }
+}
