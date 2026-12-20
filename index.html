@@ -18,6 +18,9 @@
         <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
         <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
     </svg>
 
     <div class="progress-bar" data-progress aria-hidden="true"></div>
@@ -35,10 +38,25 @@
                 <a href="#booking" class="border border-bone/40 px-4 py-2 transition-colors hover:border-bone" data-nav-link="booking">Book a session</a>
                 <span class="nav-underline" data-nav-underline aria-hidden="true"></span>
             </div>
-            <button type="button" class="-mr-2 cursor-pointer p-2 md:hidden" data-menu-toggle aria-label="Open menu">
-                <svg class="h-6 w-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-menu"/></svg>
+            <button type="button" class="-mr-2 cursor-pointer p-2 md:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <svg class="h-6 w-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-menu" data-menu-icon/></svg>
             </button>
         </nav>
+
+        <div id="mobile-menu" class="mobile-menu md:hidden" data-menu hidden>
+            <nav class="flex h-full flex-col justify-between px-5 pt-28 pb-10" aria-label="Mobile">
+                <ul class="space-y-2">
+                    <li class="overflow-hidden"><a href="#work" class="mobile-menu-link" data-menu-link>Work</a></li>
+                    <li class="overflow-hidden"><a href="#about" class="mobile-menu-link" data-menu-link>About</a></li>
+                    <li class="overflow-hidden"><a href="#booking" class="mobile-menu-link" data-menu-link>Book a session</a></li>
+                    <li class="overflow-hidden"><a href="#contact" class="mobile-menu-link" data-menu-link>Contact</a></li>
+                </ul>
+                <div class="space-y-1 text-bone-dim" data-menu-foot>
+                    <p>18 Cranberry Way, Westridge, Cape Town</p>
+                    <p><a href="https://wa.me/27733734681" class="text-bone underline decoration-flash decoration-2 underline-offset-4">WhatsApp 073 373 4681</a></p>
+                </div>
+            </nav>
+        </div>
     </header>
 
     <main>
@@ -85,49 +103,49 @@
             <ul class="work-grid" data-work-grid>
                 <li class="work-tile md:col-span-2 md:row-span-2" data-work-tile data-reveal>
                     <figure>
-                        <div class="work-drift" data-work-drift>
+                        <button type="button" class="work-open" aria-haspopup="dialog" data-lightbox-open><span class="work-drift" data-work-drift>
                             <img src="/src/assets/work-butterfly-face-forearm.webp" alt="Forearm piece of a woman's face with a butterfly over her eyes, framed by ornamental mandala work" width="583" height="744" loading="lazy" decoding="async">
-                        </div>
+                        </span></button>
                         <figcaption class="work-caption"><span class="text-bone">Mandala portrait</span><span>Forearm</span></figcaption>
                     </figure>
                 </li>
                 <li class="work-tile" data-work-tile data-reveal>
                     <figure>
-                        <div class="work-drift" data-work-drift>
+                        <button type="button" class="work-open" aria-haspopup="dialog" data-lightbox-open><span class="work-drift" data-work-drift>
                             <img src="/src/assets/work-only-god-can-judge-me.webp" alt="Black and grey praying hands with rosary over a cross, with banners reading 'Only God Can Judge Me'" width="486" height="700" loading="lazy" decoding="async">
-                        </div>
+                        </span></button>
                         <figcaption class="work-caption"><span class="text-bone">Black and grey, praying hands</span><span>Upper back</span></figcaption>
                     </figure>
                 </li>
                 <li class="work-tile" data-work-tile data-reveal>
                     <figure>
-                        <div class="work-drift" data-work-drift>
+                        <button type="button" class="work-open" aria-haspopup="dialog" data-lightbox-open><span class="work-drift" data-work-drift>
                             <img src="/src/assets/work-born-to-die-collarbone.webp" alt="Cursive script reading 'Born to Die' along the collarbone" width="736" height="981" loading="lazy" decoding="async">
-                        </div>
+                        </span></button>
                         <figcaption class="work-caption"><span class="text-bone">Script</span><span>Collarbone</span></figcaption>
                     </figure>
                 </li>
                 <li class="work-tile" data-work-tile data-reveal>
                     <figure>
-                        <div class="work-drift" data-work-drift>
+                        <button type="button" class="work-open" aria-haspopup="dialog" data-lightbox-open><span class="work-drift" data-work-drift>
                             <img src="/src/assets/work-trust-no-one-stomach.webp" alt="Large lettering reading 'Trust No One' with leaf accents across the stomach" width="354" height="456" loading="lazy" decoding="async">
-                        </div>
+                        </span></button>
                         <figcaption class="work-caption"><span class="text-bone">Lettering</span><span>Stomach</span></figcaption>
                     </figure>
                 </li>
                 <li class="work-tile" data-work-tile data-reveal>
                     <figure>
-                        <div class="work-drift" data-work-drift>
+                        <button type="button" class="work-open" aria-haspopup="dialog" data-lightbox-open><span class="work-drift" data-work-drift>
                             <img src="/src/assets/work-chest-script-clinton.webp" alt="Blackletter script reading 'Clinton' across the upper chest" width="436" height="480" loading="lazy" decoding="async">
-                        </div>
+                        </span></button>
                         <figcaption class="work-caption"><span class="text-bone">Blackletter script</span><span>Chest</span></figcaption>
                     </figure>
                 </li>
                 <li class="work-tile md:col-span-2 lg:col-span-1" data-work-tile data-reveal>
                     <figure>
-                        <div class="work-drift" data-work-drift>
+                        <button type="button" class="work-open" aria-haspopup="dialog" data-lightbox-open><span class="work-drift" data-work-drift>
                             <img src="/src/assets/work-vine-hand.webp" alt="Fine-line vine and leaf tattoo winding from the wrist across the back of the hand" width="700" height="875" loading="lazy" decoding="async">
-                        </div>
+                        </span></button>
                         <figcaption class="work-caption"><span class="text-bone">Fine-line botanical</span><span>Hand</span></figcaption>
                     </figure>
                 </li>
@@ -163,7 +181,7 @@
         </div>
     </section>
 
-    <!-- Booking (mailto: kept until Netlify Forms in phase 4) -->
+    <!-- Booking -->
     <section id="booking" class="section" data-section>
         <div class="section-inner grid gap-12 md:grid-cols-12 md:gap-16">
             <div class="md:col-span-5">
@@ -172,28 +190,86 @@
                     <span class="section-rule" data-heading-rule data-reveal aria-hidden="true"></span>
                 </div>
                 <p class="mt-8 max-w-[40ch] text-lg leading-relaxed text-bone-dim">Tell me about the tattoo you have in mind and I'll get back to you.</p>
+                <p class="mt-4 max-w-[40ch] text-lg leading-relaxed text-bone-dim">Prefer to chat? <a href="https://wa.me/27733734681" class="text-bone underline decoration-flash decoration-2 underline-offset-4 hover:decoration-bone">WhatsApp me on 073 373 4681</a>.</p>
             </div>
-            <form action="mailto:dennybrache@gmail.com" method="post" enctype="text/plain" class="space-y-8 md:col-span-7" data-booking-form>
+            <div class="md:col-span-7">
+            <!-- Netlify Forms: detected at deploy time from this markup. Without JS it posts normally
+                 and Netlify shows its own confirmation page; with JS it is sent in place (src/js/booking.js). -->
+            <form name="booking" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" class="grid gap-x-8 gap-y-8 sm:grid-cols-2" data-booking-form>
+                <input type="hidden" name="form-name" value="booking">
+                <p class="hidden"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
                 <div data-field data-reveal>
                     <label for="f-name" class="field-label">Name</label>
                     <input id="f-name" type="text" name="name" autocomplete="name" required class="field-input">
                 </div>
                 <div data-field data-reveal>
+                    <label for="f-phone" class="field-label">Phone or WhatsApp</label>
+                    <input id="f-phone" type="tel" name="phone" autocomplete="tel" required class="field-input">
+                </div>
+                <div class="sm:col-span-2" data-field data-reveal>
                     <label for="f-email" class="field-label">Email</label>
                     <input id="f-email" type="email" name="email" autocomplete="email" required class="field-input">
                 </div>
                 <div data-field data-reveal>
-                    <label for="f-phone" class="field-label">Phone</label>
-                    <input id="f-phone" type="tel" name="phone" autocomplete="tel" class="field-input">
+                    <label for="f-placement" class="field-label">Placement</label>
+                    <select id="f-placement" name="placement" required class="field-input field-select">
+                        <option value="" selected disabled>Choose a placement</option>
+                        <option>Arm</option>
+                        <option>Leg</option>
+                        <option>Back</option>
+                        <option>Chest</option>
+                        <option>Hand</option>
+                        <option>Other</option>
+                    </select>
                 </div>
                 <div data-field data-reveal>
-                    <label for="f-message" class="field-label">Your tattoo idea</label>
-                    <textarea id="f-message" name="message" rows="5" required placeholder="Placement, size, style, anything that helps" class="field-input resize-y"></textarea>
+                    <label for="f-size" class="field-label">Approximate size</label>
+                    <select id="f-size" name="size" required class="field-input field-select">
+                        <option value="" selected disabled>Choose a size</option>
+                        <option>Small</option>
+                        <option>Medium</option>
+                        <option>Large</option>
+                        <option>Full sleeve or piece</option>
+                    </select>
                 </div>
-                <div data-field data-reveal>
-                    <button type="submit" class="cursor-pointer bg-flash px-8 py-4 font-semibold text-bone transition-colors hover:bg-[#9c1f17]">Send request</button>
+                <div class="sm:col-span-2" data-field data-reveal>
+                    <label for="f-idea" class="field-label">Your tattoo idea</label>
+                    <textarea id="f-idea" name="idea" rows="5" required placeholder="Style, subject, colour or black and grey, anything that helps" class="field-input resize-y"></textarea>
+                </div>
+                <div class="sm:col-span-2" data-field data-reveal>
+                    <label for="f-refs" class="field-label">Reference images (optional)</label>
+                    <p id="f-refs-hint" class="mt-1 text-sm text-bone-dim">Up to 3 images, 8 MB in total.</p>
+                    <!-- One picker; the script sends its files as reference-1..3 so Netlify keeps each one. -->
+                    <input id="f-refs" type="file" name="reference-1" accept="image/*" multiple aria-describedby="f-refs-hint f-refs-error" class="field-file" data-ref-picker>
+                    <input type="file" name="reference-2" accept="image/*" hidden tabindex="-1" aria-hidden="true">
+                    <input type="file" name="reference-3" accept="image/*" hidden tabindex="-1" aria-hidden="true">
+                    <ul class="mt-2 space-y-0.5 text-sm text-bone-dim" data-ref-list></ul>
+                    <p id="f-refs-error" class="mt-2 text-sm font-semibold text-bone" data-ref-error aria-live="polite"></p>
+                </div>
+                <fieldset class="sm:col-span-2" data-field data-reveal>
+                    <legend class="field-label">Preferred days (optional)</legend>
+                    <div class="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+                        <label class="field-check"><input type="checkbox" name="days[]" value="Monday"> Monday</label>
+                        <label class="field-check"><input type="checkbox" name="days[]" value="Tuesday"> Tuesday</label>
+                        <label class="field-check"><input type="checkbox" name="days[]" value="Wednesday"> Wednesday</label>
+                        <label class="field-check"><input type="checkbox" name="days[]" value="Thursday"> Thursday</label>
+                        <label class="field-check"><input type="checkbox" name="days[]" value="Friday"> Friday</label>
+                        <label class="field-check"><input type="checkbox" name="days[]" value="Saturday"> Saturday</label>
+                    </div>
+                </fieldset>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2" data-field data-reveal>
+                    <button type="submit" class="cursor-pointer bg-flash px-8 py-4 font-semibold text-bone transition-colors hover:bg-[#9c1f17] disabled:cursor-wait disabled:opacity-70" data-submit>Send request</button>
+                    <p class="text-sm font-semibold text-bone" role="alert" data-form-error></p>
                 </div>
             </form>
+
+            <div class="booking-sent" data-booking-sent tabindex="-1" hidden>
+                <h3 class="font-display text-[clamp(2.75rem,6vw,4.5rem)] leading-[0.95] font-extrabold" data-sent-part>Request sent</h3>
+                <p class="mt-6 max-w-[48ch] text-lg leading-relaxed" data-sent-part>Thanks<span data-sent-name></span>. I've got your request and I'll get back to you.</p>
+                <p class="mt-4 max-w-[48ch] text-lg leading-relaxed text-bone-dim" data-sent-part>Want to talk sooner? <a href="https://wa.me/27733734681" class="text-bone underline decoration-flash decoration-2 underline-offset-4 hover:decoration-bone" data-sent-whatsapp>Message me on WhatsApp</a>.</p>
+            </div>
+            </div>
         </div>
     </section>
 
@@ -242,5 +318,26 @@
             </div>
         </div>
     </footer>
+
+    <dialog class="lightbox" aria-label="Tattoo viewer" data-lightbox>
+        <div class="lightbox-inner" data-lightbox-inner>
+            <figure class="lightbox-figure">
+                <img src="" alt="" class="lightbox-img" data-lightbox-img>
+                <figcaption class="mt-4 flex items-baseline justify-between gap-6 text-bone-dim">
+                    <span><span class="text-bone" data-lightbox-title></span> <span class="ml-3" data-lightbox-place></span></span>
+                    <span class="shrink-0 text-sm" data-lightbox-count></span>
+                </figcaption>
+            </figure>
+            <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous tattoo" data-lightbox-prev>
+                <svg class="h-7 w-7 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <button type="button" class="lightbox-btn lightbox-next" aria-label="Next tattoo" data-lightbox-next>
+                <svg class="h-7 w-7 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+            <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" autofocus data-lightbox-close>
+                <svg class="h-7 w-7 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+        </div>
+    </dialog>
 </body>
 </html>

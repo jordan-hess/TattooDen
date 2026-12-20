@@ -15,6 +15,7 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     background: var(--color-ink);
     color: var(--color-bone);
     font-family: var(--font-body);
@@ -261,6 +262,177 @@ body::after {
 .field-input:focus {
   outline: none;
   border-bottom-color: var(--color-bone);
+}
+
+/* Native selects, checkboxes and the file picker follow the dark theme. */
+.field-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece4d3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  background-size: 1.1rem;
+}
+
+.field-select:invalid {
+  color: rgb(166 158 143 / 0.75);
+}
+
+.field-select option {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+.field-file {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  color: var(--color-bone-dim);
+  font-size: 0.95rem;
+}
+
+.field-file::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgb(236 228 211 / 0.4);
+  background: transparent;
+  color: var(--color-bone);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.field-file:hover::file-selector-button {
+  border-color: var(--color-bone);
+}
+
+.field-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.field-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-flash);
+  cursor: pointer;
+}
+
+.booking-sent {
+  padding-block: 1rem;
+  scroll-margin-top: 6rem; /* clear the fixed header when scrolled into view */
+}
+
+.booking-sent:focus {
+  outline: none;
+}
+
+/* ---------- Mobile menu ---------- */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* under the header's nav row, inside the header's stacking context */
+  background: var(--color-ink);
+}
+
+.mobile-menu-link {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 15vw, 4.5rem);
+  line-height: 1.05;
+  padding-block: 0.05em;
+}
+
+/* ---------- Gallery buttons and lightbox ---------- */
+
+.work-open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.work-open:focus-visible {
+  outline-offset: -4px;
+}
+
+.work-drift {
+  display: block;
+}
+
+.work-caption {
+  pointer-events: none;
+}
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(14 12 11 / 0.97);
+  color: var(--color-bone);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 4.5rem 1.25rem 5.5rem;
+}
+
+@media (min-width: 48rem) {
+  .lightbox-inner { padding: 4.5rem 6rem; }
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: calc(100svh - 12rem);
+  object-fit: contain;
+}
+
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-bone-dim);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  color: var(--color-bone);
+}
+
+.lightbox-close { top: 1rem; right: 1rem; }
+.lightbox-prev  { bottom: 1.25rem; left: 1.25rem; }
+.lightbox-next  { bottom: 1.25rem; right: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .lightbox-prev { top: 50%; bottom: auto; left: 1.5rem; margin-top: -1.5rem; }
+  .lightbox-next { top: 50%; bottom: auto; right: 1.5rem; margin-top: -1.5rem; }
 }
 
 /* ---------- Contact ---------- */

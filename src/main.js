@@ -2,6 +2,9 @@ import '@fontsource-variable/grenze-gotisch';
 import '@fontsource-variable/archivo';
 import './styles/main.css';
 import { initScrollAnimations } from './js/scroll-animations.js';
+import { initBookingForm } from './js/booking.js';
+import { initMenu } from './js/menu.js';
+import { initLightbox } from './js/lightbox.js';
 
 /** Mark today's row in the hours list, using the studio's time zone. */
 function highlightToday() {
@@ -12,8 +15,6 @@ function highlightToday() {
 
 highlightToday();
 initScrollAnimations();
-
-// Placeholder kept from v1; replaced by the anime.js mobile menu in phase 4.
-document.querySelector('[data-menu-toggle]')?.addEventListener('click', () => {
-  alert('Mobile menu would open here');
-});
+initMenu();
+initLightbox();
+initBookingForm();

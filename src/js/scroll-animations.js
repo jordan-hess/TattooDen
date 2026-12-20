@@ -1,7 +1,7 @@
 import { animate, createTimeline, onScroll, stagger, utils } from 'animejs';
+import { ms, reducedMotion } from './motion.js';
 
 const root = document.documentElement;
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Where a trigger animation starts: the element's top reaches 85% down the viewport. */
 const ENTER = '85% top';
@@ -79,23 +79,28 @@ export function initHeader() {
   const logo = header.querySelector('[data-header-logo]');
   const nav = header.querySelector('[data-nav]');
   const underline = header.querySelector('[data-nav-underline]');
-  const d = (ms) => (reducedMotion ? 0 : ms);
 
-  const setSolid = (solid) => {
-    animate(bg, { opacity: solid ? 1 : 0, duration: d(500), ease: 'outQuart' });
-    animate(logo, { scale: solid ? 0.78 : 1, duration: d(600), ease: 'outExpo' });
+  const pastHero = () => hero.getBoundingClientRect().bottom <= header.offsetHeight + 1;
+  let solid = pastHero();
+  utils.set(bg, { opacity: solid ? 1 : 0 });
+  utils.set(logo, { scale: solid ? 0.78 : 1 });
+
+  // The callbacks only say "something changed"; the hero's real position decides.
+  // (A layout change, such as the booking form collapsing, can fire a stray callback.)
+  const update = () => {
+    if (pastHero() === solid) return;
+    solid = !solid;
+    animate(bg, { opacity: solid ? 1 : 0, duration: ms(500), ease: 'outQuart' });
+    animate(logo, { scale: solid ? 0.78 : 1, duration: ms(600), ease: 'outExpo' });
   };
-
-  const pastHero = () => hero.getBoundingClientRect().bottom <= header.offsetHeight;
-  utils.set(bg, { opacity: pastHero() ? 1 : 0 });
-  utils.set(logo, { scale: pastHero() ? 0.78 : 1 });
 
   onScroll({
     target: hero,
     enter: 'top top',
     leave: `top bottom-=${header.offsetHeight}`,
-    onLeaveForward: () => setSolid(true),
-    onEnterBackward: () => setSolid(false),
+    onLeave: update,
+    onEnter: update,
+    onResize: update,
   });
 
   let current = null;
@@ -103,7 +108,7 @@ export function initHeader() {
     const link = id && nav.querySelector(`[data-nav-link="${id}"]`);
     nav.querySelectorAll('[data-nav-link]').forEach((a) => a.removeAttribute('aria-current'));
     if (!link) {
-      animate(underline, { opacity: 0, duration: d(300), ease: 'outQuart' });
+      animate(underline, { opacity: 0, duration: ms(300), ease: 'outQuart' });
       return;
     }
     link.setAttribute('aria-current', 'location');
@@ -111,7 +116,7 @@ export function initHeader() {
       opacity: 1,
       translateX: link.offsetLeft,
       scaleX: link.offsetWidth / 100,
-      duration: d(600),
+      duration: ms(600),
       ease: 'outExpo',
     });
   };
